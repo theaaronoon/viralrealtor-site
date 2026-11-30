@@ -1,0 +1,44 @@
+# Viral Realtor site
+
+- `turn-your-views-into-deals/` is the event page for Friday's lesson, at `viralrealtor.ai/turn-your-views-into-deals`. Its photos and showreel are in `turn-your-views-into-deals/assets/`.
+- `index.html` at the top level sends visitors to `/turn-your-views-into-deals/` until the home page is built. Replace it with the home page when it's ready.
+- `functions/api/` saves registrations (`/api/signup`) and lets you download them (`/api/signups`).
+
+The WhatsApp community and Instagram channel links are already set in `const CONFIG` near the bottom of `turn-your-views-into-deals/index.html`.
+
+The share preview picture is set to `https://viralrealtor.ai/turn-your-views-into-deals/assets/og.jpg`.
+
+## Deploy on Cloudflare Pages
+
+Use a GitHub repo, the same way as aoarealestate.com, because Cloudflare only runs the registration functions when it builds from Git (or from Wrangler), not from a drag-and-drop upload.
+
+1. Put the contents of this folder in a new GitHub repo, named `viralrealtor-site`.
+2. In Cloudflare, go to Workers & Pages, create a Pages project, and connect it to that repo. Leave the build command empty and set the output directory to `/`.
+3. Go to Storage & Databases, then KV, and create a namespace called `viralrealtor-signups`.
+4. In the Pages project, open Settings, then Bindings, and add a KV binding named `SIGNUPS` that points to `viralrealtor-signups`.
+5. In Settings, then Variables and Secrets, add a secret named `ADMIN_KEY` with a long password you'll remember.
+6. Redeploy, so the binding and the secret take effect.
+7. In Custom domains, add the domain you bought on Cloudflare.
+
+## Seeing your registrations
+
+Open `https://viralrealtor.ai/api/signups?key=YOUR_ADMIN_KEY` to download every registration as a CSV file you can open in Google Sheets or Excel.
+
+## Optional: send registrations straight to a Google Sheet
+
+1. Make a Google Sheet with a tab called `Signups`.
+2. In the sheet, open Extensions, then Apps Script, and paste this in:
+
+```js
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  SpreadsheetApp.getActive().getSheetByName('Signups')
+    .appendRow([d.at, d.name, d.phone, d.email, d.agency, d.instagram, d.event]);
+  return ContentService.createTextOutput('ok');
+}
+```
+
+3. Click Deploy, then New deployment, choose Web app, set access to Anyone, and copy the web app URL.
+4. In the Cloudflare Pages project, add a variable named `SHEET_WEBHOOK_URL` with that URL, then redeploy.
+
+Registrations still save to KV as a backup when the sheet is connected.

@@ -1,12 +1,12 @@
 # Viral Realtor site
 
-Live at https://viralrealtor.ai/turn-your-views-into-deals. Cloudflare Pages project `viralrealtor-site` builds from the `main` branch of this repo, with no build step, and registrations are saved in the Workers KV namespace `viralrealtor-signups` (bound as `SIGNUPS`).
+Live at https://viralrealtor.ai (home page) and https://viralrealtor.ai/turn-your-views-into-deals (Lesson 9 event page). Cloudflare Pages project `viralrealtor-site` builds from the `main` branch of this repo, with no build step, and registrations are saved in the Workers KV namespace `viralrealtor-signups` (bound as `SIGNUPS`).
 
 - `turn-your-views-into-deals/` is the event page for Friday's lesson, at `viralrealtor.ai/turn-your-views-into-deals`. Its photos and showreel are in `turn-your-views-into-deals/assets/`.
-- `index.html` at the top level sends visitors to `/turn-your-views-into-deals/` until the home page is built. Replace it with the home page when it's ready.
+- `index.html` at the top level is the Viral Realtor home page at `viralrealtor.ai`, with its photos and showreel in `assets/`. The logo on the event page links back to it.
 - `functions/api/` saves registrations (`/api/signup`) and lets you download them (`/api/signups`).
 
-The WhatsApp community and Instagram channel links are already set in `const CONFIG` near the bottom of `turn-your-views-into-deals/index.html`.
+The WhatsApp community and Instagram channel links are already set in `const CONFIG` near the bottom of both `index.html` and `turn-your-views-into-deals/index.html`.
 
 The share preview picture is set to `https://viralrealtor.ai/turn-your-views-into-deals/assets/og.jpg`.
 

@@ -1,5 +1,7 @@
 # Viral Realtor site
 
+Live at https://viralrealtor.ai/turn-your-views-into-deals. Cloudflare Pages project `viralrealtor-site` builds from the `main` branch of this repo, with no build step, and registrations are saved in the Workers KV namespace `viralrealtor-signups` (bound as `SIGNUPS`).
+
 - `turn-your-views-into-deals/` is the event page for Friday's lesson, at `viralrealtor.ai/turn-your-views-into-deals`. Its photos and showreel are in `turn-your-views-into-deals/assets/`.
 - `index.html` at the top level sends visitors to `/turn-your-views-into-deals/` until the home page is built. Replace it with the home page when it's ready.
 - `functions/api/` saves registrations (`/api/signup`) and lets you download them (`/api/signups`).

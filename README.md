@@ -47,6 +47,8 @@ Registrations still save to KV as a backup when the sheet is connected.
 
 ## Charging for seats with Stripe (off by default)
 
+Charging is currently on for Lesson 9 on Friday, 4 December 2026, at S$20 per seat, using the Stripe Payment Link https://book.stripe.com/bJe3cxd2Kegu0K290T4gg00. Empty `stripePaymentLink` again to make registration free.
+
 Seats are free while `stripePaymentLink` in `const CONFIG` is empty, in both `index.html` and `turn-your-views-into-deals/index.html`.
 
 To charge, create a Stripe Payment Link for the seat, and set its after-payment redirect to `https://viralrealtor.ai/?paid=1`. Then paste the link into `stripePaymentLink`, and put the price people should see (for example `S$49`) into `seatPrice`. The button then reads "Continue to payment", the sign-up is saved with `payment` set to "awaiting payment", and the person goes to Stripe with their email filled in. Each sign-up's `ref` is sent to Stripe as the client reference ID, so you can match a payment in Stripe to a row in the sign-up export.

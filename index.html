@@ -295,8 +295,10 @@ body{font-size:16px}
     signupEndpoint: '/api/signup',
     // Seats are free while this is empty. To charge, paste your Stripe Payment Link here,
     // for example 'https://buy.stripe.com/...', and set seatPrice to the price people see.
-    stripePaymentLink: '',
-    seatPrice: ''
+    stripePaymentLink: 'https://book.stripe.com/bJe3cxd2Kegu0K290T4gg00',
+    seatPrice: 'S$20',
+    // The line shown above the button while payments are on. Leave empty to use the default wording.
+    payNote: "A seat costs S$20, and the fee is only there to prevent no-shows. You'll pay securely with Stripe on the next page."
   };
   const $ = id => document.getElementById(id);
   for (const a of document.querySelectorAll('.js-ig')) a.href = CONFIG.instagramUrl;
@@ -314,7 +316,7 @@ body{font-size:16px}
   const goLabel = payLink ? 'Continue to payment' : 'Register now';
   go.textContent = goLabel;
   if (payLink) {
-    $('payNote').textContent = CONFIG.seatPrice
+    $('payNote').textContent = CONFIG.payNote ? CONFIG.payNote : CONFIG.seatPrice
       ? 'A seat costs ' + CONFIG.seatPrice + ". You'll pay securely with Stripe on the next page."
       : "You'll pay for your seat securely with Stripe on the next page.";
     $('payNote').hidden = false;

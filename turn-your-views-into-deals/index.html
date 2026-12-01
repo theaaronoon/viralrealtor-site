@@ -71,6 +71,11 @@ p{margin:0}
 .facts div+div{padding-left:16px;border-left:1px solid var(--dkline)}
 .facts b{display:block;color:var(--o);font-size:13px;font-weight:700;margin-bottom:4px}
 .facts span{font-weight:600;font-size:16px;line-height:1.35}
+.err:empty{display:none}
+.reg .facts>div{grid-column:1/-1;border-top:1px solid var(--dkline)}
+.reg .facts>.half{grid-column:auto}
+.reg .facts>.half+.half{padding-left:16px;border-left:1px solid var(--dkline)}
+@media(min-width:901px){#register .wrap{align-items:stretch}#register .facts{margin-bottom:0}#register .form{align-content:stretch}#register .fields{align-content:space-between}}
 .facts small{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--dkmut)}
 .facts [hidden]{display:none}
 .stage{grid-area:stage;align-self:center;position:relative;max-width:520px;justify-self:end;width:100%}
@@ -120,7 +125,7 @@ p{margin:0}
 .learn span{color:var(--mut)}
 /* form */
 .reg .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
-.reg .facts{grid-template-columns:minmax(0,1fr)}
+.reg .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:0}
 .reg .facts div{padding-left:0;border-left:0}
 .reg .facts div+div{border-top:1px solid var(--dkline)}
 .form{background:#fff;color:var(--ink);border-radius:30px;padding:clamp(24px,3.4vw,40px);display:grid;gap:16px}
@@ -247,8 +252,8 @@ body{font-size:16px}
       <p class="lede" style="margin-top:18px">Fill in your details to save your seat. Once you're registered, join the WhatsApp community and the Instagram community so you don't miss any updates.</p>
       <div class="facts">
         <div id="costRow" hidden><b>Cost</b><span id="costVal"></span><small id="costNote"></small></div>
-        <div><b>Date</b><span>Friday, 4 December 2026</span></div>
-        <div><b>Time</b><span>11am to 12:30pm</span></div>
+        <div class="half"><b>Date</b><span>Friday, 4 December 2026</span></div>
+        <div class="half"><b>Time</b><span>11am to 12:30pm</span></div>
         <div><b>Venue</b><span>The Serra Residences Showflat,<br>11 Bassein Road</span></div>
       </div>
     </div>

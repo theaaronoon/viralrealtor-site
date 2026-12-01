@@ -71,6 +71,8 @@ p{margin:0}
 .facts div+div{padding-left:16px;border-left:1px solid var(--dkline)}
 .facts b{display:block;color:var(--o);font-size:13px;font-weight:700;margin-bottom:4px}
 .facts span{font-weight:600;font-size:16px;line-height:1.35}
+.facts small{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--dkmut)}
+.facts [hidden]{display:none}
 .stage{grid-area:stage;align-self:center;position:relative;max-width:520px;justify-self:end;width:100%}
 .reel{position:relative;width:100%;aspect-ratio:640/846;background:#1a1a1a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 846' preserveAspectRatio='none'%3E%3Crect width='640' height='800' rx='46'/%3E%3Cpath d='M78 776 Q60 818 40 842 Q37 847 44 845 Q108 820 186 788 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 846' preserveAspectRatio='none'%3E%3Crect width='640' height='800' rx='46'/%3E%3Cpath d='M78 776 Q60 818 40 842 Q37 847 44 845 Q108 820 186 788 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -242,11 +244,12 @@ body{font-size:16px}
   <div class="wrap">
     <div>
       <h2>Register for Friday's lesson.</h2>
-      <p class="lede" style="margin-top:18px">Fill in your details to save your seat for Lesson 9. Once you're registered, join the WhatsApp community and the Instagram community so you don't miss any updates.</p>
+      <p class="lede" style="margin-top:18px">Fill in your details to save your seat. Once you're registered, join the WhatsApp community and the Instagram community so you don't miss any updates.</p>
       <div class="facts">
         <div><b>Date</b><span>Friday, 4 December 2026</span></div>
         <div><b>Time</b><span>11am to 12:30pm</span></div>
         <div><b>Venue</b><span>The Serra Residences Showflat,<br>11 Bassein Road</span></div>
+        <div id="costRow" hidden><b>Cost</b><span id="costVal"></span><small id="costNote"></small></div>
       </div>
     </div>
     <form class="form" id="form" novalidate>
@@ -296,9 +299,11 @@ body{font-size:16px}
     // Seats are free while this is empty. To charge, paste your Stripe Payment Link here,
     // for example 'https://buy.stripe.com/...', and set seatPrice to the price people see.
     stripePaymentLink: 'https://book.stripe.com/bJe3cxd2Kegu0K290T4gg00',
-    seatPrice: 'S$20',
+    seatPrice: '$20',
+    // Shown under the price in the Cost detail of the registration section.
+    costNote: 'The fee is only there to prevent no-shows.',
     // The line shown above the button while payments are on. Leave empty to use the default wording.
-    payNote: "A seat costs S$20, and the fee is only there to prevent no-shows. You'll pay securely with Stripe on the next page."
+    payNote: ''
   };
   const $ = id => document.getElementById(id);
   for (const a of document.querySelectorAll('.js-ig')) a.href = CONFIG.instagramUrl;
@@ -313,13 +318,13 @@ body{font-size:16px}
   const form = $('form'), err = $('err'), go = $('go');
   const val = id => $(id).value.trim();
   const payLink = (CONFIG.stripePaymentLink || '').trim();
-  const goLabel = payLink ? 'Continue to payment' : 'Register now';
+  const goLabel = 'Register now';
   go.textContent = goLabel;
-  if (payLink) {
-    $('payNote').textContent = CONFIG.payNote ? CONFIG.payNote : CONFIG.seatPrice
-      ? 'A seat costs ' + CONFIG.seatPrice + ". You'll pay securely with Stripe on the next page."
-      : "You'll pay for your seat securely with Stripe on the next page.";
-    $('payNote').hidden = false;
+  if (payLink && CONFIG.payNote) { $('payNote').textContent = CONFIG.payNote; $('payNote').hidden = false; }
+  if (payLink && CONFIG.seatPrice) {
+    $('costVal').textContent = CONFIG.seatPrice;
+    $('costNote').textContent = CONFIG.costNote || '';
+    $('costRow').hidden = false;
   }
   const showDone = (first, text) => {
     $('doneTitle').textContent = first ? "You're in, " + first + '.' : "You're in.";

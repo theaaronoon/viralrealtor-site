@@ -52,3 +52,9 @@ Charging is currently on for Lesson 9 on Friday, 4 December 2026, at S$20 per se
 Seats are free while `stripePaymentLink` in `const CONFIG` is empty, in both `index.html` and `turn-your-views-into-deals/index.html`.
 
 To charge, create a Stripe Payment Link for the seat, and set its after-payment redirect to `https://viralrealtor.ai/?paid=1`. Then paste the link into `stripePaymentLink`, put the price people should see (for example `$20`) into `seatPrice`, and put the line shown under it into `costNote`. A Cost detail then appears in the registration section, the button still reads "Register now", the sign-up is saved with `payment` set to "awaiting payment", and the person goes to Stripe with their email filled in. Each sign-up's `ref` is sent to Stripe as the client reference ID, so you can match a payment in Stripe to a row in the sign-up export.
+
+## Sign-up alerts and the sign-ups sheet
+
+Every registration is also sent to a Google Apps Script web app named "Viral Realtor sign-ups" in theaaronoon@gmail.com's Apps Script projects. The script adds a row to the Google Sheet "Viral Realtor sign-ups" (https://docs.google.com/spreadsheets/d/10zr0NdvXrHozrVIb1ajcVwfUwJk9aNICnPhdeZCyryY/edit) and emails theaaronoon@gmail.com with the person's details and a WhatsApp link. The script's address is stored in the Cloudflare Pages variable `SHEET_WEBHOOK_URL`. This step runs after the registration is saved, so a problem with the sheet or the email never stops someone from registering.
+
+To change the email or the sheet columns, edit the script in Apps Script, then use Deploy, Manage deployments, edit, New version, so the address stays the same.

@@ -266,7 +266,7 @@ body{font-size:16px}
         </div>
         <div class="pair">
           <div class="f"><label for="agency">Agency <em>(optional)</em></label><input id="agency" name="agency" autocomplete="organization"></div>
-          <div class="f"><label for="ig">Instagram handle <em>(optional)</em></label><input id="ig" name="instagram" placeholder="@yourhandle" autocapitalize="off"></div>
+          <div class="f"><label for="ig">Instagram handle</label><input id="ig" name="instagram" placeholder="@yourhandle" autocapitalize="off" required></div>
         </div>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <label class="ok" for="consent"><input type="checkbox" id="consent" name="consent" required><span>I agree that Viral Realtor can contact me on WhatsApp and email about this lesson and future lessons.</span></label>
@@ -353,6 +353,7 @@ body{font-size:16px}
     if (!d.name) { err.textContent = 'Please enter your name.'; $('name').focus(); return; }
     if (d.phone.replace(/\D/g, '').length < 8) { err.textContent = 'Please enter your WhatsApp number, so we can reach you.'; $('phone').focus(); return; }
     if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) { err.textContent = 'Please check your email address.'; $('email').focus(); return; }
+    if (!d.instagram.replace(/^@+/, '').trim()) { err.textContent = 'Please enter your Instagram handle.'; $('ig').focus(); return; }
     if (!d.consent) { err.textContent = 'Please tick the box so we can contact you about the lesson.'; return; }
     go.disabled = true; go.textContent = 'Saving your seat...';
     let saved = isPreview, ref = '';

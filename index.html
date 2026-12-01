@@ -168,6 +168,7 @@ body{font-size:16px}
 .comm,.learn{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.chip{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+.paynote{color:var(--mut);font-size:14px;line-height:1.5;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -262,12 +263,13 @@ body{font-size:16px}
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <label class="ok" for="consent"><input type="checkbox" id="consent" name="consent" required><span>I agree that Viral Realtor can contact me on WhatsApp and email about this lesson and future lessons.</span></label>
         <p class="err" id="err" role="alert"></p>
+        <p class="paynote" id="payNote" hidden></p>
         <button class="btn btn-o" type="submit" id="go">Register now</button>
       </div>
       <div class="done" id="done" aria-live="polite">
         <svg class="big" viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="50" rx="53" ry="46" fill="#FF7A1A"/><path d="M29 84 L15 110 L57 92 Z" fill="#FF7A1A" stroke="#FF7A1A" stroke-width="4" stroke-linejoin="round"/><path d="M38 50 L54 65 L84 35" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3 style="font-size:30px;letter-spacing:-.03em" id="doneTitle">You're in.</h3>
-        <p style="color:var(--mut)">Your seat for Lesson 9 on Friday, 4 December, is saved. Here are your next two steps.</p>
+        <p style="color:var(--mut)" id="doneText">Your seat for Lesson 9 on Friday, 4 December, is saved. Here are your next two steps.</p>
         <div class="step"><span class="n">1</span><span>Join the WhatsApp community for reminders and questions.</span><a class="btn btn-o js-wa" href="#" target="_blank" rel="noopener">Join the WhatsApp community</a></div>
         <div class="step"><span class="n">2</span><span>Join the Instagram community for tips between lessons.</span><a class="btn btn-k js-ig" href="#" target="_blank" rel="noopener">Join the Instagram community</a></div>
         <p class="note" id="previewNote" hidden>This is a preview, so your details were not saved. Registrations are saved once the page is live on Cloudflare.</p>
@@ -290,7 +292,11 @@ body{font-size:16px}
     instagramUrl: 'https://www.instagram.com/channel/AbZSLzBvqF9TVvUs/',
     whatsappCommunityUrl: 'https://chat.whatsapp.com/IxAeG4mRoRwFEjUmAaKdLG',
     whatsappNumber: '6591427888',
-    signupEndpoint: '/api/signup'
+    signupEndpoint: '/api/signup',
+    // Seats are free while this is empty. To charge, paste your Stripe Payment Link here,
+    // for example 'https://buy.stripe.com/...', and set seatPrice to the price people see.
+    stripePaymentLink: '',
+    seatPrice: ''
   };
   const $ = id => document.getElementById(id);
   for (const a of document.querySelectorAll('.js-ig')) a.href = CONFIG.instagramUrl;
@@ -304,26 +310,56 @@ body{font-size:16px}
   const isPreview = location.protocol === 'file:' || /claude|localhost|127\.0\.0\.1/.test(location.hostname) || 'claude' in window;
   const form = $('form'), err = $('err'), go = $('go');
   const val = id => $(id).value.trim();
+  const payLink = (CONFIG.stripePaymentLink || '').trim();
+  const goLabel = payLink ? 'Continue to payment' : 'Register now';
+  go.textContent = goLabel;
+  if (payLink) {
+    $('payNote').textContent = CONFIG.seatPrice
+      ? 'A seat costs ' + CONFIG.seatPrice + ". You'll pay securely with Stripe on the next page."
+      : "You'll pay for your seat securely with Stripe on the next page.";
+    $('payNote').hidden = false;
+  }
+  const showDone = (first, text) => {
+    $('doneTitle').textContent = first ? "You're in, " + first + '.' : "You're in.";
+    if (text) $('doneText').textContent = text;
+    form.classList.add('sent');
+    $('done').classList.add('on');
+  };
+  if (new URLSearchParams(location.search).get('paid') === '1') {
+    let first = '';
+    try { first = sessionStorage.getItem('vr_first') || ''; } catch (e) {}
+    showDone(first, 'Your payment went through, and your seat for Lesson 9 on Friday, 4 December, is confirmed. Here are your next two steps.');
+    requestAnimationFrame(() => $('register').scrollIntoView({ block: 'start' }));
+  }
   const waFallback = d => 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(
     'Hi Aaron, I would like to register for Viral Realtor Lesson 9 on Friday, 4 December. My name is ' + d.name + ' and my number is ' + d.phone + '.');
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
     err.textContent = '';
     const d = { name: val('name'), phone: val('phone'), email: val('email'), agency: val('agency'), instagram: val('ig'),
-      consent: $('consent').checked, website: val('website'), event: 'lesson-9-2026-12-04', page: location.href };
+      consent: $('consent').checked, website: val('website'), event: 'lesson-9-2026-12-04', page: location.href, pay: !!payLink };
     if (!d.name) { err.textContent = 'Please enter your name.'; $('name').focus(); return; }
     if (d.phone.replace(/\D/g, '').length < 8) { err.textContent = 'Please enter your WhatsApp number, so we can reach you.'; $('phone').focus(); return; }
     if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) { err.textContent = 'Please check your email address.'; $('email').focus(); return; }
     if (!d.consent) { err.textContent = 'Please tick the box so we can contact you about the lesson.'; return; }
     go.disabled = true; go.textContent = 'Saving your seat...';
-    let saved = isPreview;
+    let saved = isPreview, ref = '';
     if (!isPreview) {
       try {
         const r = await fetch(CONFIG.signupEndpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
         saved = r.ok;
+        if (saved) { try { ref = (await r.json()).ref || ''; } catch (e) {} }
       } catch (e) { saved = false; }
     }
-    go.disabled = false; go.textContent = 'Register now';
+    if (saved && payLink && !isPreview) {
+      try { sessionStorage.setItem('vr_first', d.name.split(' ')[0]); } catch (e) {}
+      const u = new URL(payLink);
+      if (ref) u.searchParams.set('client_reference_id', ref);
+      if (d.email) u.searchParams.set('prefilled_email', d.email);
+      location.href = u.toString();
+      return;
+    }
+    go.disabled = false; go.textContent = goLabel;
     if (!saved) {
       const p = document.createElement('span');
       p.textContent = 'We could not save your registration just now. ';
@@ -333,10 +369,8 @@ body{font-size:16px}
       err.append(p, a);
       return;
     }
-    $('doneTitle').textContent = "You're in, " + d.name.split(' ')[0] + '.';
+    showDone(d.name.split(' ')[0]);
     $('previewNote').hidden = !isPreview;
-    form.classList.add('sent');
-    $('done').classList.add('on');
     form.scrollIntoView({ block: 'start' });
   });
 }

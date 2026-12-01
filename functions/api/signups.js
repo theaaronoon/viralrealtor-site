@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: GET /api/signups?key=YOUR_ADMIN_KEY
 // Downloads every sign-up saved in the SIGNUPS KV namespace as a CSV file.
 
-const COLS = ['at', 'name', 'phone', 'email', 'agency', 'instagram', 'consent', 'event', 'country'];
+const COLS = ['at', 'name', 'phone', 'email', 'agency', 'instagram', 'consent', 'event', 'country', 'payment', 'ref'];
 
 const cell = (v) => {
   const s = String(v ?? '');

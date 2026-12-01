@@ -44,3 +44,9 @@ function doPost(e) {
 4. In the Cloudflare Pages project, add a variable named `SHEET_WEBHOOK_URL` with that URL, then redeploy.
 
 Registrations still save to KV as a backup when the sheet is connected.
+
+## Charging for seats with Stripe (off by default)
+
+Seats are free while `stripePaymentLink` in `const CONFIG` is empty, in both `index.html` and `turn-your-views-into-deals/index.html`.
+
+To charge, create a Stripe Payment Link for the seat, and set its after-payment redirect to `https://viralrealtor.ai/?paid=1`. Then paste the link into `stripePaymentLink`, and put the price people should see (for example `S$49`) into `seatPrice`. The button then reads "Continue to payment", the sign-up is saved with `payment` set to "awaiting payment", and the person goes to Stripe with their email filled in. Each sign-up's `ref` is sent to Stripe as the client reference ID, so you can match a payment in Stripe to a row in the sign-up export.

@@ -32,6 +32,9 @@ export async function onRequestPost({ request, env }) {
     event: clean(data.event || 'lesson-9', 60),
     page: clean(data.page, 300),
     country: request.cf?.country || '',
+    // A short reference that is also sent to Stripe as client_reference_id, so a payment can be matched to this sign-up.
+    ref: 'vr_' + crypto.randomUUID().replace(/-/g, '').slice(0, 16),
+    payment: data.pay === true ? 'awaiting payment' : '',
   };
 
   if (!rec.name || rec.phone.replace(/\D/g, '').length < 8 || !rec.consent) {
@@ -57,6 +60,6 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'save_failed' }, 500);
   }
 
-  return json({ ok: true });
+  return json({ ok: true, ref: rec.ref });
 }
 

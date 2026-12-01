@@ -10,7 +10,7 @@ const json = (body, status = 200) =>
 
 const clean = (v, max = 200) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   let data;
   try {
     data = await request.json();
@@ -40,7 +40,7 @@ export async function onRequestPost({ request, env }) {
   if (!rec.name || rec.phone.replace(/\D/g, '').length < 8 || !rec.consent) {
     return json({ ok: false, error: 'invalid' }, 422);
   }
-  if (!env.SIGNUPS && !env.SHEET_WEBHOOK_URL) {
+  if (!env.SIGNUPS) {
     return json({ ok: false, error: 'storage_not_configured' }, 500);
   }
 
@@ -49,15 +49,19 @@ export async function onRequestPost({ request, env }) {
       const id = `${rec.at}_${crypto.randomUUID().slice(0, 8)}`;
       await env.SIGNUPS.put(`signup:${id}`, JSON.stringify(rec));
     }
-    if (env.SHEET_WEBHOOK_URL) {
-      await fetch(env.SHEET_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(rec),
-      });
-    }
   } catch (e) {
     return json({ ok: false, error: 'save_failed' }, 500);
+  }
+
+  // Add the sign-up to the Google Sheet and email Aaron (see README.md). This runs after the
+  // response is sent, and a failure here never stops the registration.
+  if (env.SHEET_WEBHOOK_URL) {
+    const send = fetch(env.SHEET_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(rec),
+    }).catch(() => {});
+    if (waitUntil) waitUntil(send); else await send;
   }
 
   return json({ ok: true, ref: rec.ref });

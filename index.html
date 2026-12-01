@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viral Realtor</title>
+<title>Turn your views into deals | Viral Realtor</title>
 <meta name="description" content="Join Aaron Oon live at Serra Showflat on Friday, 4 December 2026, and learn how to turn views on your property videos into WhatsApp chats, viewings and closed deals.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Viral Realtor: turn your property videos into deals.">
+<meta property="og:title" content="Turn your views into deals. Lesson 9 of Viral Realtor, live this Friday.">
 <meta property="og:description" content="Friday, 4 December 2026, 11am to 12:30pm at Serra Showflat, 11 Bassein Road. Register for your seat and join the community.">
 <meta property="og:image" content="https://viralrealtor.ai/assets/og.jpg">
 <meta property="og:url" content="https://viralrealtor.ai/">
@@ -168,68 +168,14 @@ body{font-size:16px}
 .comm,.learn{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.chip{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
-/* home page sections */
-.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);color:#fff;padding:12px max(5vw,16px)}
-.nav .wrap{display:flex;align-items:center;gap:24px}
-.nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
-.nav .links a{text-decoration:none;color:#D8D4CF}
-.nav .links a:hover{color:#fff}
-.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-@keyframes slide{to{transform:translateX(-100%)}}
-.head{display:grid;gap:16px;margin-bottom:clamp(32px,4vw,52px);max-width:820px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px}
-.q{position:relative;background:var(--mist);border-radius:18px 18px 18px 4px;padding:16px 18px;font-weight:700;font-size:18px;line-height:1.35;letter-spacing:-.015em}
-.card .lab{font-size:13px;font-weight:700;color:#B44A00}
-.card p{color:var(--mut);font-size:16px}
-.when{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-bottom:26px;font-size:16px}
-.when b{font-weight:700;color:#B44A00;font-size:14px;padding-top:2px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:34px}
-.stats strong{display:block;font-size:clamp(40px,4.6vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--o);white-space:nowrap}
-.stats p{color:var(--dkmut);font-size:15px;margin-top:8px}
-.cap{font-size:14px;color:var(--dkmut);margin-top:12px}
-.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stop.now{grid-column:span 2}
-.stop{border:1px solid var(--line);border-radius:22px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px}
-.stop p{color:var(--mut);font-size:15px}
-.stop.now{background:#000;color:#fff;border-color:#000}
-.stop.now p{color:var(--dkmut)}
-.about .ph{aspect-ratio:4/5;max-width:460px}
-.faq{display:grid;gap:12px;max-width:860px}
-details{background:#fff;border:1px solid var(--line);border-radius:20px;padding:0 22px}
-summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;letter-spacing:-.015em;padding:20px 32px 20px 0;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:0;top:15px;font-size:26px;font-weight:500;color:#B44A00}
-details[open] summary::after{content:"\2212"}
-details p{padding:0 0 22px;color:var(--mut);font-size:16px}
-.mbar{display:none}
-.tick{background:var(--mist);color:#000;overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:800;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.03em;border-bottom:1px solid var(--line)}
-.tick div{display:inline-flex;gap:28px;padding-right:28px;animation:slide 32s linear infinite}
-.tick span::after{content:"";display:inline-block;width:.5em;height:.45em;margin-left:28px;background:var(--o);border-radius:50% 50% 50% 8%;vertical-align:.05em}
-footer.home .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-footer.home{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
-footer.home p{color:var(--dkmut);font-size:15px;max-width:52ch;margin-top:14px}
-footer.home .logo{font-size:30px}
-footer.home .logo svg{width:42px;height:40px}
-.home-lead{padding-top:clamp(28px,4vw,56px)}
-@media(max-width:900px){.nav .links{display:none}.nav .btn{margin-left:auto}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.stop.now{grid-column:auto}.about .ph{max-width:none;aspect-ratio:4/3}}
-@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}footer.home .wrap{grid-template-columns:minmax(0,1fr)}.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;transition:transform .25s ease,opacity .25s ease}.mbar .btn{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35)}.mbar.hide{transform:translateY(140%);opacity:0}}
-@media(prefers-reduced-motion:reduce){.tick div{animation:none}}
 </style>
 </head>
 <body>
-<main id="top">
+<main>
 
-<header class="nav">
+<section class="band dark hero" id="hero">
   <div class="wrap">
-    <a class="logo" href="/" style="--bub:#fff" aria-label="Viral Realtor home"><svg viewBox="0 0 120 112" aria-hidden="true"><ellipse class="bub" cx="60" cy="50" rx="53" ry="46"/><path class="bub" d="M29 84 L15 110 L57 92 Z" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><ellipse cx="52" cy="41" rx="10" ry="13.5" transform="rotate(-8 52 41)" fill="#000"/><ellipse cx="80.5" cy="39.5" rx="8" ry="11" transform="rotate(-8 80.5 39.5)" fill="#000"/><circle class="bub" cx="57" cy="33" r="4"/><circle class="bub" cx="84.5" cy="32.5" r="3.3"/></svg>viralrealtor</a>
-    <nav class="links" aria-label="Sections"><a href="#lesson">Friday's lesson</a><a href="#course">The course</a><a href="#community">Community</a><a href="#faq">Questions</a></nav>
-    <a class="btn btn-o" href="#register">Register now</a>
-  </div>
-</header>
-
-<section class="band dark hero home-lead" id="hero">
-  <div class="wrap">
+    <div class="top"><a class="logo" href="/" style="--bub:#fff" aria-label="Viral Realtor"><svg viewBox="0 0 120 112" aria-hidden="true"><ellipse class="bub" cx="60" cy="50" rx="53" ry="46"/><path class="bub" d="M29 84 L15 110 L57 92 Z" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><ellipse cx="52" cy="41" rx="10" ry="13.5" transform="rotate(-8 52 41)" fill="#000"/><ellipse cx="80.5" cy="39.5" rx="8" ry="11" transform="rotate(-8 80.5 39.5)" fill="#000"/><circle class="bub" cx="57" cy="33" r="4"/><circle class="bub" cx="84.5" cy="32.5" r="3.3"/></svg>viralrealtor</a></div>
     <div class="grid">
       <div class="hhead">
         <h1>Turn your views into <span class="hl">deals.<svg viewBox="0 0 60 34" aria-hidden="true"><path d="M20 0 L5 30 L58 0 Z" fill="#FF7A1A" stroke="#FF7A1A" stroke-width="5" stroke-linejoin="round"/></svg></span></h1>
@@ -254,78 +200,6 @@ footer.home .logo svg{width:42px;height:40px}
   </div>
 </section>
 
-<div class="tick" aria-hidden="true"><div><span>Views</span><span>Comments</span><span>DMs</span><span>WhatsApp chats</span><span>Viewings</span><span>Deals</span><span>Views</span><span>Comments</span><span>DMs</span><span>WhatsApp chats</span><span>Viewings</span><span>Deals</span></div><div><span>Views</span><span>Comments</span><span>DMs</span><span>WhatsApp chats</span><span>Viewings</span><span>Deals</span><span>Views</span><span>Comments</span><span>DMs</span><span>WhatsApp chats</span><span>Viewings</span><span>Deals</span></div></div>
-
-<section class="band">
-  <div class="wrap">
-    <div class="head">
-      <h2>Your videos already get views. This lesson turns them into business.</h2>
-      <p class="lede">Most realtors stop at the view count, and that is where the deals slip away. If any of these sound like you, Friday is for you.</p>
-    </div>
-    <div class="cards">
-      <div class="card"><div class="q">"My videos get views, but nobody messages me."</div><span class="lab">What helps</span><p>You'll learn the comment keyword method, which gives interested viewers one easy way to put their hand up.</p></div>
-      <div class="card"><div class="q">"I can't reply to every comment myself."</div><span class="lab">What helps</span><p>I used to answer comments from the toilet. I'll show you the ManyChat setup and the free Facebook automation that now reply for me in seconds.</p></div>
-      <div class="card"><div class="q">"My DMs go cold before I can close."</div><span class="lab">What helps</span><p>You'll see how I move conversations from Instagram into WhatsApp, where they turn into viewings.</p></div>
-      <div class="card"><div class="q">"My last video flopped, so I stopped posting."</div><span class="lab">What helps</span><p>We'll talk about why videos flop and the mindset that keeps you posting until one breaks through.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band mist" id="lesson">
-  <div class="wrap split">
-    <div class="ph"><img src="assets/aaron-1-2m-tall.jpg" alt="Aaron Oon speaking on stage beside a slide that reads $1.2M" loading="lazy" width="1080" height="1300" style="object-position:22% 45%"></div>
-    <div>
-      <h2>What I'll teach you on Friday</h2>
-      <ul class="learn">
-        <li><div><b>Views versus leads</b><span>Views alone don't pay, so you'll learn which videos bring in buyers.</span></div></li>
-        <li><div><b>The comment keyword</b><span>One keyword lets interested viewers raise their hands.</span></div></li>
-        <li><div><b>The Nava Grove story</b><span>I'll share how I handled the wave of comments it brought in.</span></div></li>
-        <li><div><b>Replies on autopilot</b><span>You'll see how I set up ManyChat and the free Facebook automation.</span></div></li>
-        <li><div><b>From Instagram to WhatsApp</b><span>Chats move into WhatsApp, where viewings get booked.</span></div></li>
-        <li><div><b>When a video flops</b><span>You'll learn the mindset that keeps you posting until one breaks through.</span></div></li>
-      </ul>
-      <a class="btn btn-k" href="#register">Register now</a>
-    </div>
-  </div>
-</section>
-
-<section class="band dark">
-  <div class="wrap split">
-    <div>
-      <h2>I went from 300 views to more than 25 million.</h2>
-      <p class="lede" style="margin-top:18px">When I started in real estate five years ago, I had no listings, no mentor and no warm leads. Four hours of door-knocking got me one lead, and my first videos topped out at about 300 views. After three years of trying, one format reached 200,000 views in three days, and the comments and viewing requests followed.</p>
-      <div class="stats">
-        <div><strong>25M+</strong><p>My videos have been watched more than 25 million times across social media.</p></div>
-        <div><strong>150+</strong><p>I've filmed and posted more than 150 property videos.</p></div>
-        <div><strong>10+</strong><p>I've coached more than 10 realtors past 100,000 views.</p></div>
-        <div><strong>Top 1%</strong><p>My videos helped me reach the top 1% of real estate agents in Singapore.</p></div>
-      </div>
-    </div>
-    <div>
-      <div class="ph" style="aspect-ratio:4/3"><img src="assets/packed-hall.jpg" alt="A full hall of people listening to Aaron Oon on stage" loading="lazy" width="1080" height="810"></div>
-      <p class="cap">This was a full room at one of my seminars.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="course">
-  <div class="wrap">
-    <div class="head">
-      <h2>Viral Realtor takes you from your first video to your first deal.</h2>
-      <p class="lede">Friday's lesson is one part of a ten-lesson course. Here is what the rest of the course covers.</p>
-    </div>
-    <div class="route">
-      <div class="stop"><h3>The viral realtor mindset</h3><p>You'll see how real estate marketing has changed and why video now wins attention.</p></div>
-      <div class="stop"><h3>Getting listings to film</h3><p>You'll learn how to get homes you can shoot, even before you have many listings of your own.</p></div>
-      <div class="stop"><h3>Shooting the home</h3><p>You'll learn what to film, how to frame it and how to capture B-roll that holds attention.</p></div>
-      <div class="stop"><h3>Presenting on camera</h3><p>You'll learn how to walk through a home on camera and sound natural doing it.</p></div>
-      <div class="stop"><h3>Editing, in two parts</h3><p>Two lessons cover the cuts, captions and pacing that keep people watching to the end.</p></div>
-      <div class="stop now"><h3>Turning views into deals</h3><p>This is Lesson 9, and it happens this Friday. It turns the attention your videos earn into chats, viewings and deals.</p></div>
-      <div class="stop"><h3>What's next</h3><p>Lesson 10 shows you where to take your content and your business from here.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="community">
   <div class="wrap">
     <h2 class="sec">Join the <span class="inlogo"><svg viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="50" rx="53" ry="46" fill="#FF7A1A"/><path d="M29 84 L15 110 L57 92 Z" fill="#FF7A1A" stroke="#FF7A1A" stroke-width="4" stroke-linejoin="round"/><ellipse cx="52" cy="41" rx="10" ry="13.5" transform="rotate(-8 52 41)" fill="#000"/><ellipse cx="80.5" cy="39.5" rx="8" ry="11" transform="rotate(-8 80.5 39.5)" fill="#000"/><circle cx="57" cy="33" r="4" fill="#FF7A1A"/><circle cx="84.5" cy="32.5" r="3.3" fill="#FF7A1A"/></svg>viralrealtor</span> community</h2>
@@ -345,7 +219,23 @@ footer.home .logo svg{width:42px;height:40px}
   </div>
 </section>
 
-
+<section class="band mist" id="teach">
+  <div class="wrap split">
+    <div class="ph"><img src="assets/packed-hall.jpg" alt="Aaron Oon on stage in front of a packed hall" loading="lazy" width="1080" height="960"></div>
+    <div>
+      <h2>What I'll teach you on Friday</h2>
+      <ul class="learn">
+        <li><div><b>Views versus leads</b><span>Views alone don't pay, so you'll learn which videos bring in buyers.</span></div></li>
+        <li><div><b>The comment keyword</b><span>One keyword lets interested viewers raise their hands.</span></div></li>
+        <li><div><b>The Nava Grove story</b><span>I'll share how I handled the wave of comments it brought in.</span></div></li>
+        <li><div><b>Replies on autopilot</b><span>You'll see how I set up ManyChat and the free Facebook automation.</span></div></li>
+        <li><div><b>From Instagram to WhatsApp</b><span>Chats move into WhatsApp, where viewings get booked.</span></div></li>
+        <li><div><b>When a video flops</b><span>You'll learn the mindset that keeps you posting until one breaks through.</span></div></li>
+      </ul>
+      <a class="btn btn-k" href="#register">Register now</a>
+    </div>
+  </div>
+</section>
 
 <section class="band dark reg" id="register">
   <div class="wrap">
@@ -385,46 +275,14 @@ footer.home .logo svg{width:42px;height:40px}
     </form>
   </div>
 </section>
-
-<section class="band about">
-  <div class="wrap split">
-    <div class="ph"><img src="assets/aaron-smile.jpg" alt="Aaron Oon smiling on stage with a microphone" loading="lazy" width="560" height="700"></div>
-    <div>
-      <h2>Hi, I'm Aaron Oon.</h2>
-      <p class="lede" style="margin-top:18px">I'm an Associate Group Director at PropNex, and I lead AOA Real Estate, a team of realtors I mentor and train in video marketing.</p>
-      <p class="lede" style="margin-top:14px">Real estate comes down to two things, which are getting leads and closing them. Most coaches teach you how to close, but almost nobody teaches the harder half. I built Viral Realtor to teach that half, using what has worked for me and for the realtors I coach.</p>
-      <div class="row" style="margin-top:28px"><a class="btn btn-k" href="#register">Register now</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="band mist" id="faq">
-  <div class="wrap">
-    <div class="head"><h2>Still deciding? Here are the answers.</h2></div>
-    <div class="faq">
-      <details open><summary>Who is this lesson for?</summary><p>It's for realtors who already post videos and want those views to turn into leads and deals. If you haven't started posting yet, you're still welcome, and the earlier lessons in the course cover how to make videos people watch.</p></details>
-      <details><summary>Do I need a viral video before I come?</summary><p>No, you don't. It helps if you've posted a few videos, but everything in this lesson works with the views you're getting now.</p></details>
-      <details><summary>Where exactly is it held?</summary><p>The lesson is at Serra Showflat, 11 Bassein Road, Singapore.</p></details>
-      <details><summary>What happens after I sign up?</summary><p>Your seat is saved straight away, and you'll see links to join the WhatsApp and Instagram communities. That's where I share updates about this lesson and the ones after it.</p></details>
-      <details><summary>Is Viral Realtor an agency?</summary><p>No, it isn't. Viral Realtor is an education company, so you stay with your own agency and simply learn the system.</p></details>
-      <details><summary>Will there be more lessons?</summary><p>Yes, there will. Lesson 9 is one of ten lessons in the Viral Realtor course, and the communities are the first place I'll announce the next one.</p></details>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer class="dark home">
+<footer class="band dark">
   <div class="wrap">
-    <div>
-      <a class="logo" href="/" style="--bub:#fff" aria-label="Viral Realtor home"><svg viewBox="0 0 120 112" aria-hidden="true"><ellipse class="bub" cx="60" cy="50" rx="53" ry="46"/><path class="bub" d="M29 84 L15 110 L57 92 Z" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><ellipse cx="52" cy="41" rx="10" ry="13.5" transform="rotate(-8 52 41)" fill="#000"/><ellipse cx="80.5" cy="39.5" rx="8" ry="11" transform="rotate(-8 80.5 39.5)" fill="#000"/><circle class="bub" cx="57" cy="33" r="4"/><circle class="bub" cx="84.5" cy="32.5" r="3.3"/></svg>viralrealtor</a>
-      <p>Viral Realtor is an education company that teaches realtors how to turn their videos into real business.</p>
-      <p style="font-size:14px;margin-top:22px">&copy; 2026 Viral Realtor. All rights reserved.</p>
-    </div>
-    <div class="row"><a class="btn btn-w js-ig" href="#" target="_blank" rel="noopener">Instagram community</a><a class="btn btn-w js-wa" href="#" target="_blank" rel="noopener">WhatsApp community</a></div>
+    <a class="logo" href="/" style="--bub:#fff" aria-label="Viral Realtor"><svg viewBox="0 0 120 112" aria-hidden="true"><ellipse class="bub" cx="60" cy="50" rx="53" ry="46"/><path class="bub" d="M29 84 L15 110 L57 92 Z" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><ellipse cx="52" cy="41" rx="10" ry="13.5" transform="rotate(-8 52 41)" fill="#000"/><ellipse cx="80.5" cy="39.5" rx="8" ry="11" transform="rotate(-8 80.5 39.5)" fill="#000"/><circle class="bub" cx="57" cy="33" r="4"/><circle class="bub" cx="84.5" cy="32.5" r="3.3"/></svg>viralrealtor</a>
+    <span>&copy; 2026 Viral Realtor. All rights reserved.</span>
   </div>
 </footer>
-
-<div class="mbar hide" id="mbar"><a class="btn btn-o" href="#register">Register for Friday</a></div>
 
 <script>
 {
@@ -442,11 +300,6 @@ footer.home .logo svg{width:42px;height:40px}
   if (reel) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.removeAttribute('autoplay'); reel.pause(); }
     else { reel.muted = true; const pl = reel.play(); if (pl && pl.catch) pl.catch(() => {}); }
-  }
-  const mbar = $('mbar'), seen = new Map();
-  if (mbar) {
-    const mo = new IntersectionObserver(es => { for (const e of es) seen.set(e.target.id, e.isIntersecting); mbar.classList.toggle('hide', [...seen.values()].some(Boolean)); }, { threshold: 0.05 });
-    mo.observe($('hero')); mo.observe($('register'));
   }
   const isPreview = location.protocol === 'file:' || /claude|localhost|127\.0\.0\.1/.test(location.hostname) || 'claude' in window;
   const form = $('form'), err = $('err'), go = $('go');

@@ -1,9 +1,9 @@
 # Viral Realtor site
 
-Live at https://viralrealtor.ai (home page) and https://viralrealtor.ai/turn-your-views-into-deals (Lesson 9 event page). Cloudflare Pages project `viralrealtor-site` builds from the `main` branch of this repo, with no build step, and registrations are saved in the Workers KV namespace `viralrealtor-signups` (bound as `SIGNUPS`).
+Live at https://viralrealtor.ai and https://viralrealtor.ai/turn-your-views-into-deals, which both show the Lesson 9 event page. Cloudflare Pages project `viralrealtor-site` builds from the `main` branch of this repo, with no build step, and registrations are saved in the Workers KV namespace `viralrealtor-signups` (bound as `SIGNUPS`).
 
 - `turn-your-views-into-deals/` is the event page for Friday's lesson, at `viralrealtor.ai/turn-your-views-into-deals`. Its photos and showreel are in `turn-your-views-into-deals/assets/`.
-- `index.html` at the top level is the Viral Realtor home page at `viralrealtor.ai`, with its photos and showreel in `assets/`. The logo on the event page links back to it.
+- `index.html` at the top level is a copy of the Lesson 9 event page, so `viralrealtor.ai` shows the same page as `/turn-your-views-into-deals`. Its photos and showreel are in `assets/`. The longer home page draft is in the git history (commit 1b6567a) if you want it back.
 - `functions/api/` saves registrations (`/api/signup`) and lets you download them (`/api/signups`).
 
 The WhatsApp community and Instagram channel links are already set in `const CONFIG` near the bottom of both `index.html` and `turn-your-views-into-deals/index.html`.
